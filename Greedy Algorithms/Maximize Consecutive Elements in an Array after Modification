@@ -1,0 +1,44 @@
+class Solution {
+public:
+    // Pehle isko DP se kra tha maine but wo abhi utna achha nahi lag rha hai
+    // ye simple if else statements se solve ho jayega waisa question hai
+    // wo expect == arr[i]+2 wala case missing tha islie lag rha tha ki atmost
+    // 2 occurrences wala separate array banana padega but nahi banana padega
+    // actually
+    int maxSelectedElements(vector<int>& arr) {
+        sort(arr.begin(), arr.end());
+        int n = arr.size();
+        int last = -1, expect = -1, ans = 0, curr = 0;
+        for(int i=0;i<arr.size();i++) {
+            if(expect == -1) {
+                last = arr[i]-1;
+                expect = arr[i]+1;
+                curr++;
+            }
+            else if(expect == arr[i]) {
+                curr++;
+                expect++;
+            }
+            else if(expect == arr[i]+1) {
+                last = expect;
+                curr++;
+                expect++;
+            }  
+            else if(expect == arr[i]+2) {
+                continue;
+            }
+            else if(expect+1 == arr[i]) {
+                if(last != -1) curr = arr[i]-last-1;
+                last = expect;
+                expect+=2;
+            }
+            else {
+                last = arr[i]-1;
+                expect = arr[i]+1;
+                curr = 1;
+            }
+            ans = max(ans, curr);
+        }
+        return ans;
+    }
+};
